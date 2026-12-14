@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing | Bedi Gupta</title>
+<meta name="claude:search" content="The list of blog posts on a software tester's personal website, about testing, automation and learning in public. Dark futuristic interface look with cyan accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;600;700&family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">bedi<span>.</span>gupta</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">☰ Menu</button>
+    <nav class="links" id="nav" aria-label="Sections"><a href="../index.html#story">Story</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact" class="cta">✉️ Contact</a></nav></div></header>
+<main>
+<section style="border:0">
+  <div class="wrap">
+    <h2><span class="e">✍️</span>Writing</h2>
+    <p class="lead">Notes on testing, automation and learning in public. Newest first.</p>
+    <!-- To add a post: copy building-in-public.html, rename it, change the text,
+         then add one <li> line here (and on the home page's Writing section). -->
+    <ul class="posts">
+      <li><time datetime="2026-07-10">July 2026</time><br><a href="building-in-public.html">What building in public taught me about reliable tests</a></li>
+      <li><time datetime="2024-10-17">October 2024 · Hashnode</time><br><a href="https://bedigupta.hashnode.dev/hacktoberfest2024-experience">The Hacktoberfest experience: code, collaborate, celebrate</a></li>
+      <li><time datetime="2024-04-11">April 2024 · Hashnode</time><br><a href="https://bedigupta.hashnode.dev/ubuntu-package-management-made-easy-install-and-remove-anything">Ubuntu package management made easy</a></li>
+      <li><time datetime="2023-09-07">September 2023 · Hashnode</time><br><a href="https://bedigupta.hashnode.dev/git-github-essentials-part-1-the-foundation">Git and GitHub essentials, part 1: the foundation</a></li>
+      <li><time datetime="2023-07-27">July 2023 · Hashnode</time><br><a href="https://bedigupta.hashnode.dev/mastering-html-in-just-one-week-my-journey-to-proficiency">Mastering HTML in one week: my journey</a></li>
+    </ul>
+    <p style="margin-top:22px"><a href="https://bedigupta.hashnode.dev">See my Hashnode blog</a></p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="../index.html">Back to home</a></div></footer>
+<script>
+{ // Mobile menu: opens and closes the section links on small screens
+  const top=document.querySelector('header.top'), btn=document.querySelector('.menu');
+  if(btn){
+    btn.addEventListener('click',()=>{const o=top.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'✕ Close':'☰ Menu';});
+    top.querySelectorAll('nav.links a').forEach(a=>a.addEventListener('click',()=>{top.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰ Menu';}));
+  }
+}
+</script>
+</body>
+</html>

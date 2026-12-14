@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal | Bedi Gupta</title>
+<meta name="claude:search" content="One learning journal on a software tester's personal website: weekly goals and notes grouped by month, with a fire streak for weeks in a row. Dark futuristic interface look with cyan accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;600;700&family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">bedi<span>.</span>gupta</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">☰ Menu</button>
+    <nav class="links" id="nav" aria-label="Sections"><a href="index.html#journal">All journals</a><a href="index.html#story">Story</a><a href="index.html#projects">Projects</a><a href="index.html#contact" class="cta">✉️ Contact</a></nav></div></header>
+<main>
+<!-- This page fills itself from the journal folder. Which journal it shows comes from the address: journal.html?j=FOLDER-NAME -->
+<section class="jpage" style="border:0">
+  <div class="wrap">
+    <a class="jback mono" href="index.html#journal">← All journals</a>
+    <div id="jtop"><p class="empty">Loading…</p></div>
+    <div id="jother" class="jother"></div>
+    <div id="jmonths" class="jmonths"></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="index.html#journal">← Back to all journals</a></div></footer>
+<script src="journal.js"></script>
+<script>
+{ // Mobile menu: opens and closes the section links on small screens
+  const top=document.querySelector('header.top'), btn=document.querySelector('.menu');
+  if(btn){
+    btn.addEventListener('click',()=>{const o=top.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'✕ Close':'☰ Menu';});
+    top.querySelectorAll('nav.links a').forEach(a=>a.addEventListener('click',()=>{top.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰ Menu';}));
+  }
+}
+(()=>{ // One journal: summary at the top, then its weeks grouped by month. Tap a month to open it.
+  const J=window.Journal, esc=J.esc, top=document.getElementById('jtop'), months=document.getElementById('jmonths'), other=document.getElementById('jother');
+  const want=new URLSearchParams(location.search).get('j');
+  const MONTH=d=>d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  J.load(js=>{
+    const j=js.find(x=>x.id===want)||js[0];
+    if(!j){top.innerHTML='<p class="empty">No journals yet. <a href="index.html">Back to the home page</a></p>';return;}
+    document.title=`${j.title} journal | Bedi Gupta`;
+    const st=J.state(j), weeks=J.sorted(j);
+    const tw=st.nw?(weeks.find(w=>w.week===st.nw.n)||weeks[0]):null;
+    top.innerHTML=`
+      <div class="jhero hud">
+        <span class="jbicon" aria-hidden="true">${esc(j.emoji||'📓')}</span>
+        <div class="jherotext">
+          <h1>${esc(j.title)}</h1>
+          <span class="jbstate mono">${st.label}</span>
+          ${J.streakLine(j)}
+        </div>
+      </div>
+      <div class="jgoals">
+        ${tw&&tw.goal?`<p class="jgoal"><span class="mono">🎯 ${tw.week===st.nw.n?"This week's goal":'Latest goal · week '+esc(tw.week)}</span> ${esc(tw.goal)}</p>`:''}
+        ${tw&&tw.week===st.nw.n&&tw.tasks&&tw.tasks.length?`<div class="jgoal jthisweek">${J.taskList(tw)}</div>`:''}
+        ${j.goal?`<p class="jgoal"><span class="mono">🏁 End goal</span> ${esc(j.goal)}${j.achieved?`<br><span class="mono jok">✅ Reached</span> ${esc(j.achieved)}`:''}</p>`:''}
+      </div>`;
+    // Group weeks by the month each week starts in (counted from the journal's start date)
+    const groups=[];
+    weeks.forEach(w=>{const d=J.weekStart(j,w.week);const key=d?MONTH(d):'Weeks';
+      let g=groups.find(x=>x.key===key);if(!g){g={key,weeks:[]};groups.push(g);}g.weeks.push({...w,start:d});});
+    const nowKey=st.nw&&st.nw.a?MONTH(st.nw.a):null;
+    months.innerHTML=groups.length?groups.map((g,i)=>{
+      const hits=g.weeks.filter(w=>w.goal_hit&&J.hit(w)).length;
+      return `<details class="jmonth hud">
+        <summary><span class="jmname">📅 ${esc(g.key)}${g.key===nowKey?' <b class="jlive mono">now</b>':''}</span>
+          <span class="jmmeta mono">${g.weeks.length} week${g.weeks.length===1?'':'s'}${hits?` · ${'🔥'.repeat(Math.min(hits,5))} ${hits} goal${hits===1?'':'s'} hit`:''}</span>
+          <span class="jchev" aria-hidden="true">⌄</span></summary>
+        <div class="jweeks">${g.weeks.map(w=>`
+          <details class="jwk${st.nw&&w.week===st.nw.n?' jnow':''}">
+            <summary class="jwkhead"><span class="jmood" aria-hidden="true">${esc(w.emoji||'📓')}</span>
+              <span class="jwktext"><span class="jweek mono">Week ${esc(w.week)} · ${esc(w.dates||(w.start?J.fmt(w.start)+' – '+J.fmt(new Date(w.start.getTime()+6*864e5)):''))}${st.nw&&w.week===st.nw.n?' · <b class="jlive">this week</b>':''}${w.goal_hit?(J.hit(w)?' · <b class="jhit">✅ goal hit</b>':' · <b class="jmiss">⏸️ paused</b>'):''}</span>
+              <span class="jtitle">${esc(w.title)}</span>
+              ${w.goal?`<span class="jwkline">🎯 ${esc(w.goal)}</span>`:''}
+              ${w.built?`<span class="jwkline jwkdone">🔨 ${esc(w.built)}</span>`:''}
+              ${w.tasks&&w.tasks.length?(p=>`<span class="jwkline mono ${p.done===p.total?'jok':''}">📋 ${p.done}/${p.total} weekly tasks done${p.done===p.total?' 🎉':''}</span>`)(J.progress(w)):''}</span>
+              <span class="jchev" aria-hidden="true">⌄</span></summary>
+            ${J.taskList(w)?`<div class="jbody jtaskwrap">${J.taskList(w)}</div>`:''}
+            <dl class="jbody">
+              ${w.learned?`<div><dt>📚 Learned</dt><dd>${esc(w.learned)}</dd></div>`:''}
+              ${w.built?`<div><dt>🔨 Built</dt><dd>${esc(w.built)}</dd></div>`:''}
+              ${w.hard?`<div><dt>🧗 Hard part</dt><dd>${esc(w.hard)}</dd></div>`:''}
+              ${w.next?`<div><dt>➡️ Next</dt><dd>${esc(w.next)}</dd></div>`:''}
+            </dl>
+          </details>`).join('')}</div>
+      </details>`;}).join(''):`<p class="empty">No weeks written yet${j.status==='planned'?': this journal starts soon':''}.</p>`;
+    // Months and weeks start closed. A tap or click opens one, and another tap closes it.
+    months.querySelectorAll('summary').forEach(sm=>sm.addEventListener('click',e=>{e.preventDefault();const d=sm.parentElement;d.open=!d.open;}));
+    // Other journals, so visitors can move between them
+    const rest=js.filter(x=>x!==j);
+    other.innerHTML=rest.length?`<span class="mono">Other journals:</span> `+rest.map(x=>`<a href="journal.html?j=${encodeURIComponent(x.id)}">${esc(x.emoji||'📓')} ${esc(x.title)}</a>`).join(''):'';
+  });
+})();
+</script>
+</body>
+</html>

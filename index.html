@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedi Gupta</title>
+<meta name="claude:search" content="A personal website for a software tester and QA automation engineer. It tells their story, current work, projects, testing principles, skills and writing, with contact links for recruiters. Dark futuristic interface look with thin cyan lines, glass panels, a glowing ring around the photo and a hero drawn like a passing test report. A portfolio or about-me site.">
+<meta name="description" content="Bedi Gupta: SDET and QA automation engineer working with Playwright and TypeScript. I build software, then break it on purpose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;600;700&family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR: the links jump to each section below -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">bedi<span>.</span>gupta</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">☰ Menu</button>
+    <nav class="links" id="nav" aria-label="Sections">
+      <a href="#story">Story</a>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#buildlog">Build log</a>
+      <a href="#journal" hidden>Journal</a>
+      <a href="#thinking">How I think</a>
+      <a href="#skills">Skills</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact" class="cta">✉️ Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO: first thing a visitor sees -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="status mono"><span class="dot"></span>Learning for my next move</span>
+      <h1>Bedi <b>Gupta</b></h1>
+      <p class="tag">🧪 I build software, then <em>break it on purpose.</em></p>
+      <p class="lead">I came to testing from full-stack JavaScript, so I know how apps are built and where they crack. Today I test a live e-commerce product every day and automate the checks with Playwright and TypeScript.</p>
+      <div class="cta">
+        <a class="btn main" href="#contact">📡 Get in touch</a>
+        <a class="btn" href="#projects">🛠️ See my work</a>
+      </div>
+    </div>
+
+    <!-- The picture: my journey written as a test run. Edit the lines to update it. -->
+    <figure class="hud console report" aria-label="My photo, and my journey drawn as a passing test report">
+      <div class="core">
+        <div class="ring">
+          <svg viewBox="0 0 132 132" aria-hidden="true">
+            <circle cx="66" cy="66" r="63" fill="none" stroke="rgba(79,216,255,.25)" stroke-width="1"/>
+            <circle class="spin" cx="66" cy="66" r="58" fill="none" stroke="#4fd8ff" stroke-width="2" stroke-dasharray="40 14 6 14" stroke-linecap="round"/>
+            <circle class="spin2" cx="66" cy="66" r="53" fill="none" stroke="#ffb547" stroke-width="1.5" stroke-dasharray="2 10"/>
+          </svg>
+          <img src="avatar.jpg" alt="Photo of Bedi Gupta" width="96" height="96">
+        </div>
+        <div class="readout mono">
+          <span>👋 <b>Hi, I'm Bedi</b></span>
+          <span>📍 India</span>
+          <span>🧪 SDET · QA automation</span>
+          <span>🎭 Playwright + TypeScript</span>
+          <span class="ok">● all systems passing</span>
+        </div>
+      </div>
+      <div class="cmd mono">$ npx playwright test bedi.spec.ts</div>
+      <ol class="mono">
+        <li style="animation-delay:.1s"><span class="ok">✓</span><span>writes about what I learn</span><span class="ms">2023</span></li>
+        <li style="animation-delay:.3s"><span class="ok">✓</span><span>contributes to open source (Hacktoberfest)</span><span class="ms">2024</span></li>
+        <li style="animation-delay:.5s"><span class="ok">✓</span><span>learns JavaScript in public</span><span class="ms">2025</span></li>
+        <li style="animation-delay:.7s"><span class="ok">✓</span><span>builds full-stack apps with Node and React</span><span class="ms">2026</span></li>
+        <li style="animation-delay:.9s"><span class="ok">✓</span><span>switches to QA automation on purpose</span><span class="ms">Apr 2026</span></li>
+        <li style="animation-delay:1.1s"><span class="ok">✓</span><span>ships a 26-test Playwright suite</span><span class="ms">Jul 2026</span></li>
+        <li style="animation-delay:1.35s"><span class="ok">✓</span><span>tests a live product every day</span><span class="ms">now</span></li>
+        <li style="animation-delay:1.6s"><span class="ok" style="color:var(--amber)">›</span><span>next move: loading…</span><span class="ms">soon</span></li>
+      </ol>
+      <div class="sum mono"><span><b>7 passed</b></span><span>1 in progress</span><span>retries: plenty</span></div>
+    </figure>
+  </div>
+</section>
+
+<!-- KEY FIGURES -->
+<div class="wrap">
+  <div class="figs" style="margin-top:8px">
+    <div class="hud"><i>📈</i><strong>1,270</strong><span>GitHub contributions in the past year</span></div>
+    <div class="hud"><i>🧪</i><strong>26</strong><span>end-to-end tests in my first public suite</span></div>
+    <div class="hud"><i>✅</i><strong>98.14%</strong><span>pass rate over 108 runs on a fresh machine</span></div>
+    <div class="hud"><i>🌐</i><strong>3</strong><span>browsers covered: Chromium, Firefox, WebKit</span></div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="wrap">
+    <h2><span class="e">🧭</span>My story, in order</h2>
+    <p class="lead">I like knowing how things work, and then finding out how they fail. That curiosity took me from writing apps to testing them.</p>
+    <ol class="steps hrow">
+      <li><span class="when">✍️ 2023</span><div><h3>Started writing</h3><p>Began my blog on Hashnode, writing up what I learned as I learned it: HTML in a week, then Git and GitHub.</p></div></li>
+      <li><span class="when">🏆 2024</span><div><h3>Hacktoberfest contributor</h3><p>Took part in Hacktoberfest with open-source pull requests, working in other people's codebases, and wrote about the experience.</p></div></li>
+      <li><span class="when">📚 2025</span><div><h3>JavaScript, properly</h3><p>Kept my JavaScript notes in a public repo and worked through the fundamentals instead of skipping them.</p></div></li>
+      <li><span class="when">🧱 Early 2026</span><div><h3>Full-stack and DSA, in public</h3><p>Built small MERN apps like a gym logger, and documented a daily data structures and algorithms streak on GitHub and X.</p></div></li>
+      <li><span class="when">🎯 Apr 2026</span><div><h3>Chose testing on purpose</h3><p>Set myself a 16-week roadmap for Playwright, TypeScript and CI/CD, and built a QA automation toolkit from scratch.</p></div></li>
+      <li><span class="when">🚀 Jul 2026</span><div><h3>First real automation project</h3><p>Published a Playwright + TypeScript suite with a Page Object Model, 26 end-to-end tests and Allure reports, then reran it on another machine to prove it held up.</p></div></li>
+      <li><span class="when">🧪 Now</span><div><h3>Testing a live product</h3><p>Working in QA on a real e-commerce product, and learning for my next move.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="band">
+  <div class="wrap now">
+    <div>
+      <h2><span class="e">💼</span>What I do now</h2>
+      <p class="lead">QA on a live health and wellness e-commerce product. Real users, real orders, real bugs.</p>
+      <p>I test features on development and production before they reach customers, and I write up what passed, what broke and what is blocked, every day.</p>
+    </div>
+    <ul class="ticks hud">
+      <li>Manual testing of new features and fixes on dev and production</li>
+      <li>Clear bug reports and tracking in Jira, from report to fix to retest</li>
+      <li>Daily status reports for the team: working, bugs, dependencies, pending</li>
+      <li>UI and API automation with Playwright and TypeScript</li>
+      <li>Test runs on GitHub Actions, so checks run without anyone's laptop</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS: add a new one by copying an <a class="row"> block -->
+<section id="projects">
+  <div class="wrap">
+    <h2><span class="e">🛠️</span>Projects</h2>
+
+    <div class="feature hud">
+      <div>
+        <p class="kicker">⭐ Featured project</p>
+        <h3>QA e-commerce automation suite</h3>
+        <p>End-to-end Playwright automation for a practice shop site, built to show how I structure a real test suite, not just run one.</p>
+        <p><a href="https://github.com/thebedigupta/qa-ecommerce-automation-suite">🔗 See the code on GitHub</a></p>
+      </div>
+      <ul>
+        <li>26 end-to-end tests: sign-up, login, cart, checkout, payment, order checks</li>
+        <li>Page Object Model, so locators live in one place</li>
+        <li>Data-driven tests with reusable datasets</li>
+        <li>Runs on Chromium, Firefox and WebKit</li>
+        <li>HTML and Allure reports, retries, traces and screenshots on failure</li>
+        <li>Blocks noisy ad requests so runs stay stable</li>
+      </ul>
+    </div>
+
+    <div class="plist hrow">
+      <a class="row" href="https://github.com/thebedigupta/playwright-pom-framework"><span class="lang">TypeScript</span><h3>Playwright POM framework</h3><p>My reusable Page Object Model setup for Playwright projects.</p></a>
+      <a class="row" href="https://github.com/thebedigupta/playwright-starter"><span class="lang">TypeScript · template</span><h3>Playwright starter</h3><p>A template with everything set up before you write your first test.</p></a>
+      <a class="row" href="https://github.com/thebedigupta/js-automation-toolkit"><span class="lang">TypeScript</span><h3>JS automation toolkit</h3><p>A QA automation stack built from scratch over a 16-week Playwright, TypeScript and CI/CD plan.</p></a>
+      <a class="row" href="https://github.com/thebedigupta/100-days-of-fullstack-dsa"><span class="lang">JavaScript</span><h3>100 days of full-stack and DSA</h3><p>My daily learning log, built in public.</p></a>
+      <a class="row" href="https://github.com/thebedigupta/gym_logger"><span class="lang">JavaScript</span><h3>Gym logger</h3><p>A small full-stack app to log workouts.</p></a>
+      <a class="row" href="https://github.com/thebedigupta/DSA-with-JavaScript"><span class="lang">JavaScript</span><h3>DSA with JavaScript</h3><p>Data structures and algorithms practice, solved in JavaScript.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I THINK -->
+<!-- BUILD LOG: fills itself from GitHub. Tag a public repo with the topic "nextmove" and it shows up here.
+     Things that aren't repos go in data/build-log.json. -->
+<section id="buildlog">
+  <div class="wrap">
+    <h2><span class="e">🧭</span>Build log</h2>
+    <p class="lead">What I'm building, newest first. Each step is a little closer to the next move.</p>
+    <ol class="steps blog-tl hrow" id="buildlog-list"></ol>
+    <p class="note mono" id="buildlog-note">↻ Loading…</p>
+  </div>
+</section>
+
+<!-- JOURNEY JOURNAL: fills itself from the journal/ folder on GitHub. -->
+<section id="journal" class="band" hidden>
+  <div class="wrap">
+    <div class="whead">
+      <h2><span class="e">📓</span>Journey journal</h2>
+      <span class="pcount mono" id="jstreak"></span>
+    </div>
+    <p class="lead">Each journal is one thing I'm learning. Tap a journal to open its own page: every week, month by month, with the goal and what I learned.</p>
+    <div class="jshelf hrow" id="jshelf"></div>
+  </div>
+</section>
+
+<section id="thinking">
+  <div class="wrap">
+    <h2><span class="e">🧠</span>How I think about testing</h2>
+    <div class="quotes hrow">
+      <blockquote class="hud"><i>🔍</i>Writing tests matters. Knowing why they fail matters more.<small>So I learn the browser's DevTools, the network tab and the logs, not just the test runner.</small></blockquote>
+      <blockquote class="hud"><i>🖥️</i>Passing on my laptop is one thing. Reliable everywhere is the real job.<small>That's why I rerun suites on other machines and in CI before I trust them.</small></blockquote>
+      <blockquote class="hud"><i>🔨</i>I build it, and I break it. Somewhere in the middle is where I do my best work.<small>Knowing how an app is put together tells me where to look for the cracks.</small></blockquote>
+      <blockquote class="hud"><i>🤝</i>Tools save time. People notice when the human part is missing.<small>I use AI and automation to go faster, and still own the judgement.</small></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <h2><span class="e">⚡</span>Skills</h2>
+    <dl class="skills hud">
+      <div><dt>🧪 Testing</dt><dd><span class="chip">Playwright</span><span class="chip">API testing</span><span class="chip">Postman</span><span class="chip">Newman</span><span class="chip">Manual testing</span></dd></div>
+      <div><dt>🧩 Test design</dt><dd><span class="chip">Page Object Model</span><span class="chip">Data-driven testing</span><span class="chip">BDD</span></dd></div>
+      <div><dt>💻 Languages</dt><dd><span class="chip">TypeScript</span><span class="chip">JavaScript (ES6+)</span></dd></div>
+      <div><dt>🌐 Web</dt><dd><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">REST APIs</span><span class="chip">JWT</span><span class="chip">HTML</span><span class="chip">CSS</span></dd></div>
+      <div><dt>🗄️ Data</dt><dd><span class="chip">MongoDB</span><span class="chip">PostgreSQL</span><span class="chip">Firebase</span></dd></div>
+      <div><dt>🚀 CI and reports</dt><dd><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">Allure</span></dd></div>
+      <div><dt>📋 Process</dt><dd><span class="chip">Agile</span><span class="chip">STLC</span><span class="chip">Jira</span></dd></div>
+      <div><dt>🔧 Tools</dt><dd><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">AWS EC2</span><span class="chip">VS Code</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- WRITING: add a line here each time you add a post in the blog folder -->
+<!-- WRITING: posts come from your Hashnode blog by themselves. Tabs are set by each post's tags:
+     edit TOPICS in the script near the bottom of this file to change which tag goes in which tab. -->
+<section id="writing" class="band">
+  <div class="wrap">
+    <div class="whead">
+      <h2><span class="e">✍️</span>Writing</h2>
+      <span class="pcount mono" id="pcount">5 posts</span>
+    </div>
+    <p class="lead">Notes on testing, automation and learning in public.</p>
+    <div class="tabs" role="tablist" id="wtabs"></div>
+    <div class="car" id="car" aria-roledescription="carousel" aria-label="Blog posts">
+      <button class="cbtn prev" type="button" aria-label="Previous posts">‹</button>
+      <div class="cview"><div class="ctrack" id="ctrack"></div></div>
+      <button class="cbtn next" type="button" aria-label="Next posts">›</button>
+    </div>
+    <div class="cdots" id="cdots"></div>
+    <p class="wlinks"><a href="https://bedigupta.hashnode.dev">See all on Hashnode ↗</a> · <a href="blog/">Posts on this site</a></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap"><div class="hud box">
+    <h2><span class="e">📡</span>Let's talk</h2>
+    <p class="lead">If you work on testing, automation or the web, or you'd just like to compare notes, I'd love to hear from you.</p>
+    <a class="btn big" href="mailto:Bedigupta76@gmail.com?subject=I%20saw%20your%20work%20and%20would%20love%20to%20know%20more&amp;body=Hi%20Bedi%2C%0A%0AI%20came%20across%20your%20website%20and%20really%20liked%20your%20work.%20I%27d%20love%20to%20know%20more%20about%20%0A%0A">✉️ Drop me a message</a>
+    <p class="note mono">Opens your email app with a note ready to go. Just add your message and tap send.</p>
+    <div class="clist">
+      <a href="mailto:Bedigupta76@gmail.com?subject=I%20saw%20your%20work%20and%20would%20love%20to%20know%20more&amp;body=Hi%20Bedi%2C%0A%0AI%20came%20across%20your%20website%20and%20really%20liked%20your%20work.%20I%27d%20love%20to%20know%20more%20about%20%0A%0A"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span>Email<small>Bedigupta76@gmail.com</small></span></a>
+      <a href="https://www.linkedin.com/in/thebedigupta"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn<small>in/thebedigupta</small></span></a>
+      <a href="https://github.com/thebedigupta"><svg class="ic" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub<small>thebedigupta</small></span></a>
+      <a href="https://x.com/thebedigupta"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span>X (Twitter)<small>@thebedigupta</small></span></a>
+      <a href="https://bedigupta.hashnode.dev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg><span>Blog<small>bedigupta.hashnode.dev</small></span></a>
+    </div>
+  </div></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">© 2026 Bedi Gupta. Built by hand, tested before it shipped. ✅</div></footer>
+
+<script src="journal.js"></script>
+<script>
+{ // Mobile menu: opens and closes the section links on small screens
+  const top=document.querySelector('header.top'), btn=document.querySelector('.menu');
+  if(btn){
+    btn.addEventListener('click',()=>{const o=top.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'✕ Close':'☰ Menu';});
+    top.querySelectorAll('nav.links a').forEach(a=>a.addEventListener('click',()=>{top.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰ Menu';}));
+  }
+}
+</script>
+<script>
+(()=>{ // Writing: tabs by topic + a moving row of posts, pulled from Hashnode
+  // Tabs. Each post goes in every tab whose tag list matches one of its Hashnode tags.
+  const TOPICS=[
+    {id:'testing', label:'🧪 Testing',        tags:['testing','playwright','qa','automation','automated-testing','software-testing','e2e','api-testing']},
+    {id:'js',      label:'🟨 JavaScript & web',tags:['javascript','js','typescript','html','html5','css','web-development','webdev','react','nodejs','frontend']},
+    {id:'tools',   label:'🛠️ Tools I use & build',tags:['tools','git','github','linux','ubuntu','devops','cli','docker','developer-tools']},
+    {id:'journey', label:'🌱 Learning journey', tags:['hacktoberfest','open-source','opensource','learning','beginners','career','100daysofcode','learning-in-public']},
+  ];
+  // Used when Hashnode can't be reached, and for posts that live on this site.
+  let LOCAL=[]; // posts that live on this site, read from data/posts.json
+  const FALLBACK=[
+    {title:'The Hacktoberfest experience: code, collaborate, celebrate',brief:'My first Hacktoberfest: picking issues, sending pull requests and getting them merged.',url:'https://bedigupta.hashnode.dev/hacktoberfest2024-experience',date:'2024-10-17',tags:['hacktoberfest','open-source']},
+    {title:'Ubuntu package management made easy',brief:'Installing and removing software on Ubuntu, step by step.',url:'https://bedigupta.hashnode.dev/ubuntu-package-management-made-easy-install-and-remove-anything',date:'2024-04-11',tags:['ubuntu','linux']},
+    {title:'Git and GitHub essentials, part 1: the foundation',brief:'The Git and GitHub basics every developer needs first.',url:'https://bedigupta.hashnode.dev/git-github-essentials-part-1-the-foundation',date:'2023-09-07',tags:['git','github']},
+    {title:'Mastering HTML in one week: my journey',brief:'How I learned HTML in a week, and what stuck.',url:'https://bedigupta.hashnode.dev/mastering-html-in-just-one-week-my-journey-to-proficiency',date:'2023-07-27',tags:['html','learning']},
+  ];
+  const track=document.getElementById('ctrack'), dots=document.getElementById('cdots'), tabs=document.getElementById('wtabs'), car=document.getElementById('car'), count=document.getElementById('pcount');
+  if(!track) return;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const topicsOf=p=>TOPICS.filter(t=>p.tags.some(g=>t.tags.includes(g)));
+  let posts=[], shown=[], pos=0, timer=null, paused=false, tab='all';
+  const per=()=>innerWidth<700?1:innerWidth<1000?2:3;
+  const card=p=>{const tp=topicsOf(p)[0];const d=new Date(p.date).toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+    return `<a class="pcard hud" href="${esc(p.url)}"${p.here?'':' target="_blank" rel="noopener"'}>
+      <span class="pmeta mono">${d}${tp?' · '+esc(tp.label):''}</span>
+      <h3>${esc(p.title)}</h3><p>${esc(p.brief)}</p>
+      <span class="pread mono">${p.here?'Read here →':'Read on Hashnode ↗'}</span></a>`;};
+  const go=i=>{const max=Math.max(0,shown.length-per());pos=i>max?0:i<0?max:i;
+    const c=track.children[0];const step=c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||16):0;
+    track.style.transform=`translateX(${-pos*step}px)`;
+    [...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===pos));};
+  const render=()=>{shown=tab==='all'?posts:posts.filter(p=>topicsOf(p).some(t=>t.id===tab));
+    track.innerHTML=shown.map(card).join('')||'<p class="empty">No posts in this topic yet.</p>';
+    const n=Math.max(1,shown.length-per()+1);
+    dots.innerHTML=Array.from({length:n},(_,k)=>`<button type="button" aria-label="Go to post ${k+1}"></button>`).join('');
+    [...dots.children].forEach((d,k)=>d.onclick=()=>{go(k);});
+    car.classList.toggle('few',shown.length<=per());
+    go(0);};
+  const drawTabs=()=>{const used=TOPICS.filter(t=>posts.some(p=>topicsOf(p).includes(t)));
+    tabs.innerHTML=[{id:'all',label:'All'}].concat(used).map(t=>`<button type="button" role="tab" data-t="${t.id}" aria-selected="${t.id===tab}">${esc(t.label)}</button>`).join('');
+    tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));render();});
+    count.textContent=posts.length+' posts';};
+  const load=list=>{posts=list.concat(LOCAL).sort((a,b)=>new Date(b.date)-new Date(a.date));drawTabs();render();};
+  car.querySelector('.prev').onclick=()=>go(pos-1);
+  car.querySelector('.next').onclick=()=>go(pos+1);
+  ['mouseenter','focusin','touchstart'].forEach(e=>car.addEventListener(e,()=>paused=true,{passive:true}));
+  // Phones: swipe left or right to move; a plain tap opens the post. Autoplay comes back a few seconds after.
+  let sx=0,sy=0,swiped=false,resume=null;
+  car.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;swiped=false;clearTimeout(resume);},{passive:true});
+  car.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){swiped=true;go(pos+(dx<0?1:-1));}
+    resume=setTimeout(()=>paused=false,6000);},{passive:true});
+  track.addEventListener('click',e=>{if(swiped){e.preventDefault();swiped=false;}});
+  ['mouseleave','focusout'].forEach(e=>car.addEventListener(e,()=>paused=false));
+  addEventListener('resize',()=>render());
+  if(!calm) timer=setInterval(()=>{if(!paused&&!document.hidden&&shown.length>per()) go(pos+1);},3500);
+  load(FALLBACK);
+  fetch('data/posts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(l=>{LOCAL=l.map(p=>({...p,here:!/^https?:/.test(p.url)}));if(LOCAL.length) load(posts.filter(p=>!p.here));}).catch(()=>{});
+  const q='query($h:String!){publication(host:$h){posts(first:50){edges{node{title brief url publishedAt tags{slug}}}}}}';
+  fetch('https://gql.hashnode.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:{h:'bedigupta.hashnode.dev'}})})
+    .then(r=>r.ok?r.json():Promise.reject())
+    .then(j=>{const e=j&&j.data&&j.data.publication&&j.data.publication.posts.edges;if(!e||!e.length) return;
+      load(e.map(({node:n})=>({title:n.title,brief:(n.brief||'').slice(0,140),url:n.url,date:n.publishedAt,tags:(n.tags||[]).map(t=>t.slug)})));})
+    .catch(()=>{});
+})();
+(()=>{ // Journey journal: one card per journal. Each card opens that journal's own page (journal.html).
+  const shelf=document.getElementById('jshelf'), count=document.getElementById('jstreak');
+  if(!shelf||!window.Journal) return;
+  const J=window.Journal, esc=J.esc;
+  J.load(js=>{
+    // The section and its menu link stay hidden until you add your first journal on GitHub.
+    const show=js.length>0;document.getElementById('journal').hidden=!show;
+    document.querySelectorAll('a[href="#journal"]').forEach(a=>a.hidden=!show);
+    if(!show) return;
+    shelf.innerHTML=js.map(j=>{const st=J.state(j);return `
+      <a class="jbook hud ${st.cls}" href="journal.html?j=${encodeURIComponent(j.id)}">
+        <span class="jbicon" aria-hidden="true">${esc(j.emoji||'📓')}</span>
+        <span class="jbtext"><span class="jbtitle">${esc(j.title)}</span>
+        <span class="jbstate mono">${st.label}</span>
+        ${j.goal?`<span class="jbgoal">🏁 ${esc(j.goal)}</span>`:''}
+        ${(()=>{const w=st.nw&&j.weeks.find(x=>x.week===st.nw.n);if(!w) return '';const p=J.progress(w);
+          return `${w.goal?`<span class="jbgoal">🎯 This week: ${esc(w.goal)}</span>`:''}${p.total?`<span class="jbprog mono">📋 ${p.done}/${p.total} tasks done<span class="jbar"><i style="width:${Math.round(100*p.done/p.total)}%"></i></span></span>`:''}`;})()}
+        ${J.streakLine(j)}</span>
+        <span class="jbopen mono">Open journal →</span>
+      </a>`;}).join('')||'<p class="empty">No journals yet.</p>';
+    const live=js.filter(j=>J.state(j).cls==='live').length;
+    count.textContent=`📓 ${js.length} journal${js.length===1?'':'s'}${live?` · ${live} in progress`:''}`;
+  });
+})();
+{ // Navbar: highlights the section you're reading
+  const links=[...document.querySelectorAll('nav.links a[href^="#"]')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if('IntersectionObserver' in window&&secs.length){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting) links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id&&!a.classList.contains('cta')));}),{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(s=>io.observe(s));
+  }
+}
+{ // Scroll rows: long lists sit in one row you swipe (phones) or move with the arrows (laptops), so the page stays short
+  const rows=[...document.querySelectorAll('.hrow')];
+  rows.forEach(row=>{
+    const wrap=document.createElement('div');wrap.className='hwrap';row.parentNode.insertBefore(wrap,row);
+    const bar=document.createElement('div');bar.className='hbar';
+    bar.innerHTML='<span class="hhint mono"></span><span class="hbtns"><button type="button" class="hbtn" aria-label="Scroll back">‹</button><button type="button" class="hbtn" aria-label="Scroll forward">›</button></span>';
+    wrap.appendChild(bar);wrap.appendChild(row);
+    const [prev,next]=bar.querySelectorAll('.hbtn'), hint=bar.querySelector('.hhint');
+    const step=()=>{const c=row.firstElementChild;return c?c.getBoundingClientRect().width+14:300;};
+    prev.onclick=()=>row.scrollBy({left:-step(),behavior:'smooth'});
+    next.onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});
+    const upd=()=>{const n=row.children.length, more=row.scrollWidth>row.clientWidth+4;
+      const atEnd=row.scrollLeft+row.clientWidth>=row.scrollWidth-4, atStart=row.scrollLeft<=4;
+      wrap.classList.toggle('more',more&&!atEnd);wrap.classList.toggle('scrollable',more);
+      prev.disabled=atStart;next.disabled=atEnd;
+      hint.textContent=more?`${n} items · swipe →`:'';};
+    row.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+    new MutationObserver(upd).observe(row,{childList:true});upd();
+  });
+}
+{ // Build log: entries from data/build-log.json plus any public repo tagged "nextmove", newest first
+  const list=document.getElementById('buildlog-list'), note=document.getElementById('buildlog-note');
+  const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const when=e=>/^\d{4}$/.test(e.date)?e.date:new Date(e.date).toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+  const key=e=>new Date(/^\d{4}$/.test(e.date)?e.date+'-01-01':e.date).getTime();
+  const draw=items=>{list.innerHTML=items.sort((a,b)=>key(b)-key(a)).map(e=>{
+    const t=e.link?`<a href="${esc(e.link)}">${esc(e.title)}</a>`:esc(e.title);
+    return `<li><span class="when">${esc(e.emoji||'📦')} ${esc(when(e))}</span><div><h3>${t}</h3><p>${esc(e.text)}</p></div></li>`;}).join('');};
+  if(list){
+    const mine=fetch('data/build-log.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+    const repos=fetch('https://api.github.com/users/thebedigupta/repos?per_page=100',{headers:{Accept:'application/vnd.github+json'}})
+      .then(r=>r.ok?r.json():null).catch(()=>null);
+    Promise.all([mine,repos]).then(([m,r])=>{
+      const own=new Set(m.map(e=>e.link));
+      const tagged=(r||[]).filter(x=>(x.topics||[]).includes('nextmove')&&!own.has(x.html_url))
+        .map(x=>({date:x.created_at,emoji:'📦',title:x.name.replace(/[-_]/g,' '),text:x.description||'New project on GitHub.',link:x.html_url}));
+      draw(m.concat(tagged));
+      note.textContent=r===null?'↻ Repos tagged "nextmove" show here once the site is live.':tagged.length?'↻ Live from GitHub.':'↻ Tag a public repo with "nextmove" and it appears here.';
+    });
+  }
+}
+{ // Gentle movement: sections slide in as you scroll, panels glow where the pointer is
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm && 'IntersectionObserver' in window){
+    document.documentElement.classList.add('anim');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+    document.querySelectorAll('main section:not(.hero) h2, .hud:not(.console):not(.pcard), .steps li, .plist a.row, .posts li').forEach((el,i)=>{if(el.closest('.hrow')) return;el.classList.add('rv');io.observe(el);});
+  }
+  document.querySelectorAll('.hud').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');}));
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{c.classList.remove('ping');void c.offsetWidth;c.classList.add('ping');}));
+}
+</script>
+</body>
+</html>

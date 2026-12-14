@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-07",
+    "emoji": "🚀",
+    "title": "QA e-commerce automation suite",
+    "text": "26 end-to-end Playwright tests across three browsers.",
+    "link": "https://github.com/thebedigupta/qa-ecommerce-automation-suite"
+  },
+  {
+    "date": "2026-04",
+    "emoji": "🎯",
+    "title": "Switched to QA automation",
+    "text": "Chose testing on purpose and started building with Playwright and TypeScript."
+  },
+  {
+    "date": "2025",
+    "emoji": "📚",
+    "title": "100 days of full-stack and DSA",
+    "text": "Learning JavaScript in public, one day at a time.",
+    "link": "https://github.com/thebedigupta/100-days-of-fullstack-dsa"
+  }
+]

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What building in public taught me about reliable tests | Bedi Gupta</title>
+<meta name="claude:search" content="A short blog post by a software tester about lessons from a 100-day build-in-public streak with Playwright: debugging failures, running tests on other machines and making them reliable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;600;700&family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">bedi<span>.</span>gupta</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">☰ Menu</button>
+    <nav class="links" id="nav" aria-label="Sections"><a href="index.html">All posts</a><a href="../index.html#contact" class="cta">✉️ Contact</a></nav></div></header>
+<main>
+<section style="border:0">
+  <div class="wrap article">
+    <a href="index.html">← All posts</a>
+    <h1>What building in public taught me about reliable tests</h1>
+    <p class="meta">July 2026 · 3 min read</p>
+
+    <p>Around day 90 of my 100-day build-in-public streak, I finished my first proper QA automation project: Playwright with TypeScript, a Page Object Model, 26 end-to-end tests and Allure reports. These are the three lessons from those last few days that stuck with me.</p>
+
+    <h2>1. Writing tests is one part. Making them reliable is the real work.</h2>
+    <p>I covered sign-up and login, the cart, checkout, payment and order checks. Getting each test to pass once was the easy bit. Getting it to pass every time, against a real site with ads, pop-ups and slow pages, took most of the effort: blocking noisy requests, handling dialogs, and running tests one after another because the site keeps session state.</p>
+
+    <h2>2. Passing locally is one thing.</h2>
+    <p>Chromium and Firefox passed on my machine, and WebKit had trouble on Fedora. So I ran the whole project on another machine: 108 executions with a 98.14% success rate. It still turned up timeouts and server issues I'd never seen at home.</p>
+    <blockquote>Passing locally is one thing. Making tests reliable everywhere is the real challenge.</blockquote>
+
+    <h2>3. Knowing why a test fails matters more than writing it.</h2>
+    <p>On day 93 I spent the whole day on debugging with the browser's DevTools: the Console, Network, Elements, Storage and Performance panels, and <code>page.evaluate()</code> to look inside the page from a test. A failing test is only useful if you can tell whether the bug is in the app or in the test.</p>
+    <blockquote>Writing tests matters. Knowing why they fail matters more.</blockquote>
+
+    <p>The code is on GitHub: <a href="https://github.com/thebedigupta/qa-ecommerce-automation-suite">qa-ecommerce-automation-suite</a>. If you're learning Playwright too, I'd love to compare notes on <a href="https://x.com/thebedigupta">X</a>.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="../index.html">Back to home</a></div></footer>
+<script>
+{ // Mobile menu: opens and closes the section links on small screens
+  const top=document.querySelector('header.top'), btn=document.querySelector('.menu');
+  if(btn){
+    btn.addEventListener('click',()=>{const o=top.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'✕ Close':'☰ Menu';});
+    top.querySelectorAll('nav.links a').forEach(a=>a.addEventListener('click',()=>{top.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰ Menu';}));
+  }
+}
+</script>
+</body>
+</html>
