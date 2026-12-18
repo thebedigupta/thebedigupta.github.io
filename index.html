@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bedi Gupta</title>
-<meta name="claude:search" content="A personal website for a software tester and QA automation engineer. It tells their story, current work, projects, testing principles, skills and writing, with contact links for recruiters. Dark futuristic interface look with thin cyan lines, glass panels, a glowing ring around the photo and a hero drawn like a passing test report. A portfolio or about-me site.">
+<meta name="claude:search" content="A personal website for a software tester and QA automation engineer. It tells their story, current work, projects, testing principles, skills and writing, with contact links. Dark futuristic interface look with thin cyan lines, glass panels, a glowing ring around the photo and a hero drawn like a passing test report. A portfolio or about-me site.">
 <meta name="description" content="Bedi Gupta: SDET and QA automation engineer working with Playwright and TypeScript. I build software, then break it on purpose.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="status mono"><span class="dot"></span>Learning for my next move</span>
+      <span class="status mono"><span class="dot"></span>Learning something new every week</span>
       <h1>Bedi <b>Gupta</b></h1>
       <p class="tag">🧪 I build software, then <em>break it on purpose.</em></p>
       <p class="lead">I came to testing from full-stack JavaScript, so I know how apps are built and where they crack. Today I test a live e-commerce product every day and automate the checks with Playwright and TypeScript.</p>
@@ -76,7 +76,7 @@
         <li style="animation-delay:.9s"><span class="ok">✓</span><span>switches to QA automation on purpose</span><span class="ms">Apr 2026</span></li>
         <li style="animation-delay:1.1s"><span class="ok">✓</span><span>ships a 26-test Playwright suite</span><span class="ms">Jul 2026</span></li>
         <li style="animation-delay:1.35s"><span class="ok">✓</span><span>tests a live product every day</span><span class="ms">now</span></li>
-        <li style="animation-delay:1.6s"><span class="ok" style="color:var(--amber)">›</span><span>next move: loading…</span><span class="ms">soon</span></li>
+        <li style="animation-delay:1.6s"><span class="ok" style="color:var(--amber)">›</span><span>now: testing a live product, building on the side</span><span class="ms">ok</span></li>
       </ol>
       <div class="sum mono"><span><b>7 passed</b></span><span>1 in progress</span><span>retries: plenty</span></div>
     </figure>
@@ -105,7 +105,7 @@
       <li><span class="when">🧱 Early 2026</span><div><h3>Full-stack and DSA, in public</h3><p>Built small MERN apps like a gym logger, and documented a daily data structures and algorithms streak on GitHub and X.</p></div></li>
       <li><span class="when">🎯 Apr 2026</span><div><h3>Chose testing on purpose</h3><p>Set myself a 16-week roadmap for Playwright, TypeScript and CI/CD, and built a QA automation toolkit from scratch.</p></div></li>
       <li><span class="when">🚀 Jul 2026</span><div><h3>First real automation project</h3><p>Published a Playwright + TypeScript suite with a Page Object Model, 26 end-to-end tests and Allure reports, then reran it on another machine to prove it held up.</p></div></li>
-      <li><span class="when">🧪 Now</span><div><h3>Testing a live product</h3><p>Working in QA on a real e-commerce product, and learning for my next move.</p></div></li>
+      <li><span class="when">🧪 Now</span><div><h3>Testing a live product</h3><p>Working in QA on a real e-commerce product, and still building on the side.</p></div></li>
     </ol>
   </div>
 </section>
@@ -162,12 +162,12 @@
 </section>
 
 <!-- HOW I THINK -->
-<!-- BUILD LOG: fills itself from GitHub. Tag a public repo with the topic "nextmove" and it shows up here.
+<!-- BUILD LOG: fills itself from GitHub. Tag a public repo with the topic "buildlog" and it shows up here.
      Things that aren't repos go in data/build-log.json. -->
 <section id="buildlog">
   <div class="wrap">
     <h2><span class="e">🧭</span>Build log</h2>
-    <p class="lead">What I'm building, newest first. Each step is a little closer to the next move.</p>
+    <p class="lead">What I'm building, newest first.</p>
     <ol class="steps blog-tl hrow" id="buildlog-list"></ol>
     <p class="note mono" id="buildlog-note">↻ Loading…</p>
   </div>
@@ -385,7 +385,7 @@
     new MutationObserver(upd).observe(row,{childList:true});upd();
   });
 }
-{ // Build log: entries from data/build-log.json plus any public repo tagged "nextmove", newest first
+{ // Build log: entries from data/build-log.json plus any public repo tagged "buildlog", newest first
   const list=document.getElementById('buildlog-list'), note=document.getElementById('buildlog-note');
   const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const when=e=>/^\d{4}$/.test(e.date)?e.date:new Date(e.date).toLocaleDateString('en-GB',{month:'short',year:'numeric'});
@@ -399,10 +399,10 @@
       .then(r=>r.ok?r.json():null).catch(()=>null);
     Promise.all([mine,repos]).then(([m,r])=>{
       const own=new Set(m.map(e=>e.link));
-      const tagged=(r||[]).filter(x=>(x.topics||[]).includes('nextmove')&&!own.has(x.html_url))
+      const tagged=(r||[]).filter(x=>(x.topics||[]).includes('buildlog')&&!own.has(x.html_url))
         .map(x=>({date:x.created_at,emoji:'📦',title:x.name.replace(/[-_]/g,' '),text:x.description||'New project on GitHub.',link:x.html_url}));
       draw(m.concat(tagged));
-      note.textContent=r===null?'↻ Repos tagged "nextmove" show here once the site is live.':tagged.length?'↻ Live from GitHub.':'↻ Tag a public repo with "nextmove" and it appears here.';
+      note.textContent=tagged.length?'↻ Live from GitHub.':'';
     });
   }
 }
